@@ -4,8 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>X-PRO NEURAL — Interactive Scroll Experience</title>
+    <title>QUANTUM BOOK — Interactive Scroll Experience</title>
     <meta name="description" content="Explore high-fidelity kinetic design and fluid motion with our interactive scroll animation showcase. Experience premium responsive web performance.">
+    <meta name="application-name" content="QUANTUM BOOK">
+    <meta name="apple-mobile-web-app-title" content="QUANTUM BOOK">
+    <meta property="og:site_name" content="QUANTUM BOOK">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="shortcut icon" href="favicon.svg">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -130,6 +135,7 @@
         .energy-text {
             background: linear-gradient(135deg, #adc6ff 0%, #4b8eff 100%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
         @keyframes shimmer {
@@ -142,6 +148,62 @@
             top: 0; left: 0; right: 0; bottom: 0;
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
             animation: shimmer 2s infinite;
+        }
+        .performance-bar {
+            position: relative;
+            height: 0.75rem;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+        }
+        .performance-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(95, 215, 255, 0.95), rgba(175, 112, 255, 0.95));
+            box-shadow: 0 0 24px rgba(85, 192, 255, 0.32), 0 0 48px rgba(162, 95, 255, 0.18);
+            border-radius: inherit;
+            transition: width 1.7s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: width;
+        }
+        .performance-fill.animate::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translate(50%, -50%);
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(147, 236, 255, 0.22) 55%, transparent 100%);
+            filter: blur(4px);
+            opacity: 1;
+            animation: glowPulse 1.5s ease-in-out infinite;
+        }
+        .performance-fill::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 120px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.24), transparent);
+            opacity: 0.35;
+            filter: blur(6px);
+            transform: translateX(100%);
+            pointer-events: none;
+        }
+        @keyframes glowPulse {
+            0%, 100% {
+                transform: translate(50%, -50%) scale(0.8);
+                opacity: 0.75;
+            }
+            50% {
+                transform: translate(50%, -50%) scale(1.1);
+                opacity: 1;
+            }
         }
     </style>
 </head>
@@ -167,7 +229,7 @@
                 </svg>
                 <div class="loader-percentage" id="loader-percentage">0%</div>
             </div>
-            <h2 class="loader-title">X-PRO NEURAL</h2>
+            <h2 class="loader-title">QUANTUM BOOK</h2>
             <p class="loader-subtitle">Loading dynamic kinetic assets...</p>
         </div>
     </div>
@@ -176,8 +238,9 @@
     <nav class="fixed top-0 w-full z-50 bg-surface/70 backdrop-blur-2xl border-b border-white/10 shadow-[0_0_20px_rgba(173,198,255,0.07)]" id="main-nav">
         <div class="flex justify-between items-center w-full px-6 md:px-20 h-16 max-w-[1440px] mx-auto">
             <!-- Brand -->
-            <a class="font-bold tracking-tighter text-on-surface text-xl" href="#" style="font-family: 'Sora', sans-serif; letter-spacing: -0.02em;">
-                X-PRO <span style="background: linear-gradient(135deg, #adc6ff 0%, #4b8eff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">NEURAL</span>
+            <a id="nav-brand" class="font-bold tracking-tighter text-on-surface text-xl flex items-center gap-3" href="#" style="font-family: 'Sora', sans-serif; letter-spacing: -0.02em;" title="QUANTUM BOOK home">
+                <img class="nav-brand-logo" src="quantum-book-logo.svg" alt="QUANTUM BOOK logo" width="40" height="40" />
+                <span>QUANTUM <span style="background: linear-gradient(135deg, #adc6ff 0%, #4b8eff 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">BOOK</span></span>
             </a>
             <!-- Desktop Nav Links -->
             <div class="hidden md:flex items-center gap-8">
@@ -205,6 +268,9 @@
             <!-- Sticky Container for Canvas and narrative overlays -->
             <div class="sticky-container">
                 <div class="canvas-wrapper">
+                    <video id="background-video" autoplay muted loop playsinline preload="auto">
+                        <source src="wave-background.mp4" type="video/mp4" />
+                    </video>
                     <canvas id="animation-canvas"></canvas>
                     <div class="canvas-shadow"></div>
                 </div>
@@ -212,13 +278,16 @@
                 <!-- Hero Title Overlay — fades out over first 30% of scroll -->
                 <div id="scroll-hero-title" class="scroll-hero-title">
                     <div class="scroll-hero-inner">
-                        <span class="scroll-hero-eyebrow">X-PRO NEURAL</span>
+                        <span class="scroll-hero-eyebrow">QUANTUM BOOK</span>
                         <h1 class="scroll-hero-heading">Where Power Meets<br><span class="scroll-hero-gradient">Performance</span></h1>
                         <div class="scroll-hero-indicator">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                                 <path d="M12 5v14M5 12l7 7 7-7"/>
                             </svg>
                             <span>Scroll to explore</span>
+                        </div>
+                        <div id="story-panel" class="story-panel">
+                            <div id="story-text" class="story-text"></div>
                         </div>
                     </div>
                 </div>
@@ -275,9 +344,54 @@
             </div>
         </section>
 
+        <!-- Product Showcase Section -->
+        <section class="product-showcase-section px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-section-gap relative overflow-hidden">
+            <div class="product-showcase-grid glass-panel p-8 lg:p-12">
+                <div class="showcase-copy-panel">
+                    <div class="mini-label">QUANTUM BOOK</div>
+                    <p class="showcase-copy-headline">Quantum Book delivers unmatched power for scientists, engineers, developers, and creative pros tackling intensive projects.</p>
+                    <div class="showcase-copy-body mt-6">
+                        <span>Available in 14” and 16”.</span>
+                        <span>Up to <strong>4.2x faster</strong> than competitors.</span>
+                        <span>Built for simulation, rendering, AI, and cinematic workflows.</span>
+                    </div>
+                    <div class="tech-hud-grid mt-10">
+                        <div class="glow-panel">
+                            <strong>14” / 16”</strong>
+                            <span>Dual size design for mobile power and desktop-scale productivity.</span>
+                        </div>
+                        <div class="glow-panel">
+                            <strong>AI-Optimized</strong>
+                            <span>Hardware and firmware tuned for neural compute and predictive rendering.</span>
+                        </div>
+                        <div class="glow-panel">
+                            <strong>5.2 GHz Turbo</strong>
+                            <span>Extreme burst performance when every millisecond counts.</span>
+                        </div>
+                        <div class="glow-panel">
+                            <strong>24h Thermal Stability</strong>
+                            <span>Continuous load cooling for uninterrupted long-form production.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="showcase-image-panel interactive-tilt">
+                    <div class="showcase-image-glow"></div>
+                    <img src="showcase-laptop.png" alt="Quantum Book product showcase" class="product-showcase-image" />
+                    <div class="data-streams">
+                        <span class="stream-line stream-line-1"></span>
+                        <span class="stream-line stream-line-2"></span>
+                        <span class="stream-line stream-line-3"></span>
+                        <span class="stream-line stream-line-4"></span>
+                    </div>
+                    <div class="glow-ring"></div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
-    <!-- ===================== X-PRO NEURAL SECTIONS ===================== -->
+    <!-- ===================== QUANTUM BOOK SECTIONS ===================== -->
 
     <!-- Section 1: AI-Enabled Feature Grid -->
     <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-section-gap pt-24">
@@ -292,113 +406,88 @@
                 <span class="w-2 h-2 rounded-full bg-secondary animate-pulse shadow-[0_0_8px_rgba(173,198,255,0.8)]"></span>
                 AI-First Feature Set
             </span>
-            <h2 class="font-headline-lg text-headline-lg text-on-surface mt-4 tracking-tighter">
-                Everything you need for next-level productivity and immersive experience.
-            </h2>
-            <p class="font-body-base text-body-base text-on-surface-variant max-w-2xl mx-auto mt-4">
-                Explore the premium hardware, software, display, and connectivity features that define the X-PRO NEURAL platform.
-            </p>
+            <div class="scroll-reveal-block mx-auto max-w-3xl">
+                <h2 class="font-headline-lg text-headline-lg text-on-surface mt-4 tracking-tighter">
+                    <span class="reveal-line">Everything you need</span>
+                    <span class="reveal-line">for next-level productivity</span>
+                    <span class="reveal-line">and immersive experience.</span>
+                </h2>
+                <p class="font-body-base text-body-base text-on-surface-variant max-w-2xl mx-auto mt-4">
+                    <span class="reveal-line">Explore the premium hardware, software, display, and connectivity features</span>
+                    <span class="reveal-line">that define the QUANTUM BOOK platform.</span>
+                </p>
+            </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+        <div class="grid feature-grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
             <!-- Feature 1 -->
-            <div class="glass-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px] custom-cursor">
-                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
-                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">smart_toy</span>
-                </div>
-                <div>
-                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">AI-Powered Copilot+</h3>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant">Smart assistance, productivity, and on-device AI processing.</p>
-                </div>
-            </div>
-            <!-- Feature 2 -->
-            <div class="glass-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px] custom-cursor">
+            <div class="glass-card feature-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px]">
                 <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
                     <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">memory</span>
                 </div>
                 <div>
-                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Intel Core Ultra / Ryzen AI</h3>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant">Exceptional speed and multitasking performance.</p>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Intel Core Ultra 9 HX</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Flagship processor engineered for desktop-class laptop performance.</p>
                 </div>
             </div>
-            <!-- Feature 3 -->
-            <div class="glass-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px] custom-cursor">
-                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
-                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">tv</span>
-                </div>
-                <div>
-                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">4K OLED Display</h3>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant">Stunning colors, deep blacks, and ultra-sharp visuals.</p>
-                </div>
-            </div>
-            <!-- Feature 4 -->
-            <div class="glass-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px] custom-cursor">
-                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
-                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">speed</span>
-                </div>
-                <div>
-                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">120Hz Refresh Rate</h3>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant">Smooth scrolling, gaming, and content creation.</p>
-                </div>
-            </div>
-            <!-- Feature 5 -->
-            <div class="glass-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px] custom-cursor">
-                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
-                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">battery_charging_full</span>
-                </div>
-                <div>
-                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">All-Day Battery Life</h3>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant">Up to 24 hours of uninterrupted productivity.</p>
-                </div>
-            </div>
-            <!-- Feature 6 -->
-            <div class="glass-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px] custom-cursor">
-                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
-                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">design_services</span>
-                </div>
-                <div>
-                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Premium Aluminum Design</h3>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant">Ultra-thin, lightweight, durable, and elegant.</p>
-                </div>
-            </div>
-            <!-- Feature 7 -->
-            <div class="glass-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px] custom-cursor">
-                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
-                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">face</span>
-                </div>
-                <div>
-                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Windows Hello</h3>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant">Instant and secure facial recognition login.</p>
-                </div>
-            </div>
-            <!-- Feature 8 -->
-            <div class="glass-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px] custom-cursor">
-                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
-                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">surround_sound</span>
-                </div>
-                <div>
-                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Dolby Atmos Audio</h3>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant">Immersive cinematic quad-speaker sound.</p>
-                </div>
-            </div>
-            <!-- Feature 9 -->
-            <div class="glass-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px] custom-cursor">
-                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
-                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">wifi</span>
-                </div>
-                <div>
-                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Wi-Fi 7 + Thunderbolt 5</h3>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant">Lightning-fast wireless and wired performance.</p>
-                </div>
-            </div>
-            <!-- Feature 10 -->
-            <div class="glass-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px] custom-cursor">
+            <!-- Feature 2 -->
+            <div class="glass-card feature-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px]">
                 <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
                     <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">developer_board</span>
                 </div>
                 <div>
-                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">NVIDIA RTX Graphics</h3>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant">AI acceleration, gaming, and professional creative workloads.</p>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">NVIDIA RTX PRO 5000</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Blackwell-class GPU for advanced visualization and AI workloads.</p>
+                </div>
+            </div>
+            <!-- Feature 3 -->
+            <div class="glass-card feature-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px]">
+                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
+                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">storage</span>
+                </div>
+                <div>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">192GB RAM</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Massive memory for large datasets, simulations, and multitasking.</p>
+                </div>
+            </div>
+            <!-- Feature 4 -->
+            <div class="glass-card feature-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px]">
+                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
+                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">usb</span>
+                </div>
+                <div>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">PCIe Gen 5 SSD</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Multiple terabytes of ultra-fast storage for heavy workloads.</p>
+                </div>
+            </div>
+            <!-- Feature 5 -->
+            <div class="glass-card feature-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px]">
+                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
+                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">tv</span>
+                </div>
+                <div>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">16-inch 4K OLED</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Crisp color and perfect contrast for design and visualization.</p>
+                </div>
+            </div>
+            <!-- Feature 6 -->
+            <div class="glass-card feature-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px]">
+                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
+                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">engineering</span>
+                </div>
+                <div>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">ISV Certified</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Validated for engineering, CAD, simulation, AI, and pro workloads.</p>
+                </div>
+            </div>
+            <!-- Feature 7 -->
+            <div class="glass-card feature-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px]">
+                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
+                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">shield</span>
+                </div>
+                <div>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Enterprise Reliability</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Built for professional quality, durability, and long-term deployment.</p>
                 </div>
             </div>
         </div>
@@ -410,52 +499,53 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <!-- Visualization Side -->
             <div class="relative w-full aspect-square md:aspect-[4/3] rounded-2xl overflow-hidden glass-card flex items-center justify-center group">
-                <img alt="Neural Core Chip"
-                    class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-screen group-hover:scale-105 transition-transform duration-1000 ease-out"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFHGHmJ0mnrThb4BCNE1ghLStX2rHrh5xVMaT6x4W2653Z-YfoqV1Q57vyQ0z954uprKug61HhQ3oOvmVkIDE5Hqj5ESt3ykm4DzcKRErKSWinWhqWovF2R8mLm_AvL2xLqSUk-ZgjOSwVBWvPxWBU6_ZV1GBZoSdDXeENmTFw2EEc3Gbd7yQt3U6cz5M7RYdqJwjHKH-413yIROQFJiCyTbe7Io2ml-mXIudLS20trwlOAyZyQhv4RBeo8sndy7DMW-tQ7KZy904"/>
+                <img alt="Premium laptop showcase"
+                    class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-1000 ease-out"
+                    src="hero-laptop.png"/>
                 <div class="relative z-10 text-center">
                     <div class="w-32 h-32 mx-auto rounded-full border border-secondary/30 flex items-center justify-center mb-6 shadow-[0_0_40px_rgba(173,198,255,0.2)]">
                         <span class="font-headline-lg-mobile text-headline-lg-mobile text-secondary font-bold">X1</span>
                     </div>
-                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-wide">NEURAL CORE</h3>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-wide">QUANTUM BOOK CORE</h3>
                     <p class="font-label-caps text-label-caps text-secondary tracking-[0.2em] mt-2">128-CORE ARCHITECTURE</p>
                 </div>
             </div>
             <!-- Data Side -->
             <div class="flex flex-col gap-10">
-                <div>
-                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Redefining the Benchmark.</h2>
-                    <p class="font-body-base text-body-base text-on-surface-variant">The X1 chip doesn't just process data; it anticipates it. By integrating a dedicated neural mesh, it achieves up to 4x faster rendering in complex 3D environments.</p>
+                <div class="cyberpunk-copy-panel">
+                    <div class="neon-skyline"></div>
+                    <h2 class="font-headline-lg text-headline-lg neon-headline mb-4">Redefining the Benchmark.</h2>
+                    <p id="futuristic-copy" class="font-body-base text-body-base futuristic-copy" aria-label="The X1 chip doesn't just process data; it anticipates it. By integrating a dedicated QUANTUM BOOK mesh, it achieves up to 4x faster rendering in complex 3D environments."></p>
                 </div>
-                <div class="flex flex-col gap-6">
+                <div class="flex flex-col gap-6 performance-graph" id="performance-graph">
                     <!-- Benchmark 1 -->
                     <div>
                         <div class="flex justify-between font-label-caps text-label-caps mb-2">
-                            <span class="text-on-surface">Neural Core X1</span>
+                            <span class="text-on-surface">quantum book</span>
                             <span class="text-secondary font-bold">4.2x Faster</span>
                         </div>
-                        <div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden relative">
-                            <div class="absolute left-0 top-0 h-full w-[95%] bg-secondary progress-shimmer"></div>
+                        <div class="h-3 w-full bg-surface-container-high rounded-full overflow-hidden relative performance-bar">
+                            <div class="performance-fill" data-fill="95"></div>
                         </div>
                     </div>
                     <!-- Benchmark 2 -->
                     <div>
                         <div class="flex justify-between font-label-caps text-label-caps mb-2">
-                            <span class="text-on-surface-variant">Leading Competitor</span>
+                            <span class="text-on-surface-variant">MacBook Pro (M5 Max)</span>
                             <span class="text-on-surface-variant">Baseline</span>
                         </div>
-                        <div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
-                            <div class="h-full w-[45%] bg-surface-variant"></div>
+                        <div class="h-3 w-full bg-surface-container-high rounded-full overflow-hidden relative performance-bar">
+                            <div class="performance-fill" data-fill="45"></div>
                         </div>
                     </div>
                     <!-- Benchmark 3 -->
                     <div>
                         <div class="flex justify-between font-label-caps text-label-caps mb-2">
-                            <span class="text-on-surface-variant">Previous Gen</span>
+                            <span class="text-on-surface-variant">Qualcomm Snapdragon X Elite</span>
                             <span class="text-on-surface-variant">0.8x</span>
                         </div>
-                        <div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
-                            <div class="h-full w-[25%] bg-surface-variant"></div>
+                        <div class="h-3 w-full bg-surface-container-high rounded-full overflow-hidden relative performance-bar">
+                            <div class="performance-fill" data-fill="25"></div>
                         </div>
                     </div>
                 </div>
@@ -465,10 +555,12 @@
 
     <!-- Section 3: Display Experience (Immersive Full Width) -->
     <section class="w-full relative h-[819px] min-h-[600px] flex items-center justify-center overflow-hidden mb-section-gap">
-        <!-- Background Image -->
-        <img alt="8K Display Canvas"
-            class="absolute inset-0 w-full h-full object-cover"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNFq-Xf-g0448WjlYRQqtWYiQhslHFPjMXPjE684WSYKuz4yhgUkVBtuPrieDJHd5_Go1fGJmv4eUpAzqmN0jJ3vevZ3Th9mycIDvna5sWSIsPHSSatrlpnMNLlieHvjbmHFYwIq2CFfHf0H2bvpF0vJ_cRxB484wEtP3NTVWxKZfoac0jKH9PwbufjSUeLg60n7rG8cgWoUpHgmeW5Z9PNJYb876gXwMoS7mE9LfXLGaSWqWTex0cwOZxiwy8yBTcHDW05TwyJ-8"/>
+        <!-- Background Video -->
+        <video id="section-background-video" autoplay muted loop playsinline preload="auto" class="absolute inset-0 w-full h-full object-cover" playsinline>
+            <source src="./wave-background.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+        </video>
+        <div class="section-video-overlay"></div>
         <!-- Dark Gradient Overlay -->
         <div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
         <!-- Content -->
@@ -478,39 +570,101 @@
                 A Canvas for <br/>Reality.
             </h2>
             <p class="font-headline-lg-mobile text-headline-lg-mobile text-secondary font-light tracking-wide text-glow">
-                8K NEURAL HDR DISPLAY
+                8K QUANTUM HDR DISPLAY
             </p>
         </div>
     </section>
 
+    <!-- Pricing Section -->
+    <section class="pricing-section px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-section-gap">
+        <div class="text-center mb-10">
+            <span class="font-label-caps text-label-caps text-secondary tracking-[0.2em] uppercase">Pricing</span>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface mt-4 tracking-tighter">Quantum Book Premium</h2>
+            <p class="font-body-base text-body-base text-on-surface-variant max-w-2xl mx-auto mt-4">
+                A modern pricing experience built for high-performance creatives. Transparent value, premium styling, and intelligent EMI capability.
+            </p>
+        </div>
+        <div class="pricing-card glass-card border border-white/10 overflow-hidden p-8 relative interactive-tilt" id="pricing-card">
+            <div class="pricing-card-glow"></div>
+            <div class="pricing-card-header flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-8">
+                <div>
+                    <span class="font-label-caps text-label-caps uppercase tracking-[0.25em] text-secondary">Quantum Book</span>
+                    <h3 class="font-display-xl text-display-xl text-on-surface mt-4">₹199,000.00</h3>
+                </div>
+                <span class="pricing-badge">Premium</span>
+            </div>
+            <div class="pricing-card-body flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                <div class="pricing-detail">
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mb-2">EMI Option</p>
+                    <div class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">
+                        <span id="emi-value">₹0.00</span><span class="text-on-surface-variant font-body-sm ml-2">/month</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mt-2">for 6 months</p>
+                </div>
+                <button class="pricing-button">Buy</button>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
-    <footer class="bg-surface-container-lowest w-full py-20 border-t border-outline-variant/10">
+    <footer class="main-footer bg-surface-container-lowest w-full py-20 border-t border-outline-variant/10">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
             <!-- Brand & Copyright -->
             <div class="md:col-span-1 flex flex-col justify-between">
-                <div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface-variant mb-6">
-                    NEURAL SYSTEMS
+                <div class="footer-brand flex items-center gap-4 mb-6">
+                    <img class="footer-brand-logo" src="quantum-book-logo.svg" alt="QUANTUM BOOK logo" width="48" height="48" />
+                    <div>
+                        <div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface-variant">QUANTUM BOOK</div>
+                        <div class="font-body-sm text-body-sm text-on-surface-variant">Futuristic Computing Studio</div>
+                    </div>
                 </div>
-                <p class="font-body-sm text-body-sm text-on-surface-variant max-w-[200px]">
-                    © 2024 NEURAL SYSTEMS. PRECISION ENGINEERED FOR THE FUTURE.
+                <p class="font-body-sm text-body-sm text-on-surface-variant max-w-[240px] mb-6">
+                    © 2024 QUANTUM BOOK. PRECISION ENGINEERED FOR THE FUTURE.
+                </p>
+                <p class="font-body-sm text-body-sm text-on-surface-variant max-w-[240px]">
+                    Built for creative professionals, AI-driven workflows, and immersive display experiences.
                 </p>
             </div>
-            <!-- Links Cluster -->
-            <div class="md:col-span-3 grid grid-cols-2 md:grid-cols-4 gap-8">
-                <div class="flex flex-col gap-4">
-                    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-200 inline-block w-fit" href="#">Systems</a>
-                    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-200 inline-block w-fit" href="#">Creators</a>
-                </div>
-                <div class="flex flex-col gap-4">
-                    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-200 inline-block w-fit" href="#">Enterprise</a>
-                    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-200 inline-block w-fit" href="#">Support</a>
-                </div>
-                <div class="flex flex-col gap-4">
-                    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-200 inline-block w-fit" href="#">Privacy</a>
-                    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-200 inline-block w-fit" href="#">Terms</a>
-                </div>
-                <div class="flex flex-col gap-4">
-                    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-200 inline-block w-fit" href="#">Global Status</a>
+
+            <!-- Learn More -->
+            <div class="flex flex-col gap-4">
+                <span class="font-label-caps text-label-caps text-on-surface mb-4">Learn More</span>
+                <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-colors duration-200 inline-block" href="#">Privacy</a>
+                <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-colors duration-200 inline-block" href="#">Security</a>
+                <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-colors duration-200 inline-block" href="#">Terms</a>
+            </div>
+
+            <!-- Social Links -->
+            <div class="flex flex-col gap-4">
+                <span class="font-label-caps text-label-caps text-on-surface mb-4">Social Links</span>
+                <div class="footer-social flex flex-wrap gap-3">
+                    <a class="social-action" href="#" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5Zm.02 4.5H0V24h5V8zm7.5 0h-4.98V24h5V15.5c0-4.47 5.5-4.83 5.5 0V24h5v-9.75C23.5 7.22 17.22 7 15.5 7z"/>
+                        </svg>
+                    </a>
+                    <a class="social-action" href="#" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 7.92a3.12 3.12 0 1 1 0-6.24 3.12 3.12 0 0 1 0 6.24Z"/>
+                            <path d="M16.2 3H7.8A4.8 4.8 0 0 0 3 7.8v8.4A4.8 4.8 0 0 0 7.8 21h8.4A4.8 4.8 0 0 0 21 16.2V7.8A4.8 4.8 0 0 0 16.2 3Zm2.4 13.2a2.4 2.4 0 0 1-2.4 2.4H7.8a2.4 2.4 0 0 1-2.4-2.4V7.8a2.4 2.4 0 0 1 2.4-2.4h8.4a2.4 2.4 0 0 1 2.4 2.4v8.4Z"/>
+                            <circle cx="18.25" cy="5.75" r="1.25" fill="currentColor"/>
+                        </svg>
+                    </a>
+                    <a class="social-action" href="#" aria-label="X">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M21.46 6.34c-.2.34-.5.58-.85.7.31-.18.55-.47.66-.82-.29.17-.61.3-.95.37a1.47 1.47 0 0 0-.99-.43c-.75 0-1.35.6-1.35 1.35 0 .11.01.22.03.33-1.12-.05-2.12-.59-2.79-1.4-.12.2-.18.45-.18.7 0 .48.24.9.6 1.15-.22 0-.42-.07-.6-.16v.02c0 .68.48 1.25 1.11 1.38-.12.03-.25.05-.38.05-.09 0-.18-.01-.26-.03.18.57.7.98 1.32.99a2.86 2.86 0 0 1-1.33.05c.38 1.19 1.48 2.05 2.79 2.08A5.7 5.7 0 0 1 3 19.53a8.04 8.04 0 0 0 4.34 1.27c5.21 0 8.06-4.32 8.06-8.06 0-.12 0-.24-.01-.36.55-.4 1.03-.9 1.41-1.47Z"/>
+                        </svg>
+                    </a>
+                    <a class="social-action" href="#" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M23.5 7.2a2.77 2.77 0 0 0-1.94-1.96C19.55 4.8 12 4.8 12 4.8s-7.55 0-9.56.44A2.77 2.77 0 0 0 .5 7.2 29.38 29.38 0 0 0 0 12a29.38 29.38 0 0 0 .5 4.8 2.77 2.77 0 0 0 1.94 1.96c2.01.44 9.56.44 9.56.44s7.55 0 9.56-.44A2.77 2.77 0 0 0 23.5 16.8 29.38 29.38 0 0 0 24 12a29.38 29.38 0 0 0-.5-4.8ZM9.75 15.62V8.38L16.24 12 9.75 15.62Z"/>
+                        </svg>
+                    </a>
+                    <a class="social-action" href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M22.67 0H1.33C.6 0 0 .6 0 1.33v21.34C0 23.4.6 24 1.33 24h11.5V14.7h-3.1V11h3.1V8.4c0-3.1 1.89-4.8 4.66-4.8 1.33 0 2.47.1 2.8.14v3.24h-1.92c-1.5 0-1.8.72-1.8 1.77V11h3.6l-.47 3.7h-3.13V24h6.14c.73 0 1.33-.6 1.33-1.33V1.33C24 .6 23.4 0 22.67 0Z"/>
+                        </svg>
+                    </a>
                 </div>
             </div>
         </div>

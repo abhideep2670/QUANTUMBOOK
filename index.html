@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X-PRO NEURAL — Interactive Scroll Experience</title>
+    <meta name="description" content="Explore high-fidelity kinetic design and fluid motion with our interactive scroll animation showcase. Experience premium responsive web performance.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Google Fonts: Scroll Animation fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Google Fonts: code.html fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#121317",
+                        "on-background": "#e3e2e7",
+                        "surface": "#121317",
+                        "surface-container-lowest": "#0d0e12",
+                        "surface-container-low": "#1a1b1f",
+                        "surface-container": "#1e1f23",
+                        "surface-container-high": "#292a2e",
+                        "surface-container-highest": "#343539",
+                        "surface-variant": "#343539",
+                        "surface-bright": "#38393d",
+                        "surface-dim": "#121317",
+                        "on-surface": "#e3e2e7",
+                        "on-surface-variant": "#c4c7c7",
+                        "outline": "#8e9192",
+                        "outline-variant": "#444748",
+                        "primary": "#c9c6c5",
+                        "primary-fixed": "#e5e2e1",
+                        "primary-fixed-dim": "#c9c6c5",
+                        "primary-container": "#050505",
+                        "on-primary": "#313030",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-primary-fixed-variant": "#474646",
+                        "on-primary-container": "#797777",
+                        "inverse-primary": "#5f5e5e",
+                        "secondary": "#adc6ff",
+                        "secondary-fixed": "#d8e2ff",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "secondary-container": "#4b8eff",
+                        "on-secondary": "#002e69",
+                        "on-secondary-fixed": "#001a41",
+                        "on-secondary-fixed-variant": "#004493",
+                        "on-secondary-container": "#00285c",
+                        "tertiary": "#e9b3ff",
+                        "tertiary-fixed": "#f6d9ff",
+                        "tertiary-fixed-dim": "#e9b3ff",
+                        "tertiary-container": "#0d0017",
+                        "on-tertiary": "#510074",
+                        "on-tertiary-fixed": "#310048",
+                        "on-tertiary-fixed-variant": "#7200a3",
+                        "on-tertiary-container": "#ac47df",
+                        "error": "#ffb4ab",
+                        "error-container": "#93000a",
+                        "on-error": "#690005",
+                        "on-error-container": "#ffdad6",
+                        "inverse-surface": "#e3e2e7",
+                        "inverse-on-surface": "#2f3034",
+                        "surface-tint": "#c9c6c5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "margin-desktop": "80px",
+                        "section-gap": "160px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Sora", "sans-serif"],
+                        "headline-lg-mobile": ["Sora", "sans-serif"],
+                        "display-xl": ["Sora", "sans-serif"],
+                        "body-base": ["Inter", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"],
+                        "label-caps": ["JetBrains Mono", "monospace"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-xl": ["80px", { "lineHeight": "96px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-base": ["16px", { "lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Scroll Animation Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- code.html component styles -->
+    <style>
+        .glass-card {
+            background-color: rgba(26, 27, 31, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(173, 198, 255, 0.5);
+        }
+        .energy-gradient {
+            background: linear-gradient(135deg, #007AFF 0%, #00F0FF 100%);
+        }
+        .energy-text {
+            background: linear-gradient(135deg, #adc6ff 0%, #4b8eff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .progress-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface overflow-x-hidden">
+
+    <!-- ===================== SCROLL ANIMATION SECTION ===================== -->
+
+    <!-- Preloader Overlay -->
+    <div id="preloader" class="preloader-container">
+        <div class="loader-content">
+            <div class="logo-spinner">
+                <svg width="80" height="80" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.05)" stroke-width="4" fill="none" />
+                    <circle id="loading-circle" cx="50" cy="50" r="42" stroke="url(#spinner-gradient)" stroke-width="4"
+                        stroke-dasharray="264" stroke-dashoffset="264" fill="none" stroke-linecap="round" />
+                    <defs>
+                        <linearGradient id="spinner-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#a855f7" />
+                            <stop offset="100%" stop-color="#3b82f6" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="loader-percentage" id="loader-percentage">0%</div>
+            </div>
+            <h2 class="loader-title">X-PRO NEURAL</h2>
+            <p class="loader-subtitle">Loading dynamic kinetic assets...</p>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 w-full z-50 bg-surface/70 backdrop-blur-2xl border-b border-white/10 shadow-[0_0_20px_rgba(173,198,255,0.07)]" id="main-nav">
+        <div class="flex justify-between items-center w-full px-6 md:px-20 h-16 max-w-[1440px] mx-auto">
+            <!-- Brand -->
+            <a class="font-bold tracking-tighter text-on-surface text-xl" href="#" style="font-family: 'Sora', sans-serif; letter-spacing: -0.02em;">
+                X-PRO <span style="background: linear-gradient(135deg, #adc6ff 0%, #4b8eff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">NEURAL</span>
+            </a>
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex items-center gap-8">
+                <a class="text-on-surface-variant hover:text-secondary transition-colors duration-300 text-xs font-medium tracking-widest uppercase" style="font-family: 'JetBrains Mono', monospace;" href="#">Performance</a>
+                <a class="text-on-surface-variant hover:text-secondary transition-colors duration-300 text-xs font-medium tracking-widest uppercase" style="font-family: 'JetBrains Mono', monospace;" href="#">Display</a>
+                <a class="text-on-surface-variant hover:text-secondary transition-colors duration-300 text-xs font-medium tracking-widest uppercase" style="font-family: 'JetBrains Mono', monospace;" href="#">Design</a>
+                <a class="text-on-surface-variant hover:text-secondary transition-colors duration-300 text-xs font-medium tracking-widest uppercase" style="font-family: 'JetBrains Mono', monospace;" href="#">AI Engine</a>
+                <a class="text-on-surface-variant hover:text-secondary transition-colors duration-300 text-xs font-medium tracking-widest uppercase" style="font-family: 'JetBrains Mono', monospace;" href="#">Specs</a>
+            </div>
+            <!-- Actions -->
+            <div class="flex items-center gap-4">
+                <a class="hidden md:inline text-on-surface-variant hover:text-secondary transition-colors text-xs font-medium tracking-widest uppercase" style="font-family: 'JetBrains Mono', monospace;" href="#">Support</a>
+                <button class="px-5 py-2 rounded-full text-xs font-bold tracking-widest uppercase text-[#0d0e12]" style="background: linear-gradient(135deg, #007AFF 0%, #00F0FF 100%); font-family: 'JetBrains Mono', monospace; box-shadow: 0 0 20px rgba(75,142,255,0.3);">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Interactive Scroll Showcase Section -->
+        <section id="interactive-showcase" class="showcase-section">
+            <!-- Sticky Container for Canvas and narrative overlays -->
+            <div class="sticky-container">
+                <div class="canvas-wrapper">
+                    <canvas id="animation-canvas"></canvas>
+                    <div class="canvas-shadow"></div>
+                </div>
+
+                <!-- Hero Title Overlay — fades out over first 30% of scroll -->
+                <div id="scroll-hero-title" class="scroll-hero-title">
+                    <div class="scroll-hero-inner">
+                        <span class="scroll-hero-eyebrow">X-PRO NEURAL</span>
+                        <h1 class="scroll-hero-heading">Where Power Meets<br><span class="scroll-hero-gradient">Performance</span></h1>
+                        <div class="scroll-hero-indicator">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 5v14M5 12l7 7 7-7"/>
+                            </svg>
+                            <span>Scroll to explore</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scroll Overlay Text Narrative -->
+                <div class="narrative-wrapper">
+                    <div class="narrative-step" id="step-1" data-start="0.05" data-end="0.25">
+                        <div class="step-card">
+                            <span class="step-num">01</span>
+                            <h3>Precision Synthesis</h3>
+                            <p>Crafted frame-by-frame. An intricate synthesis of geometry and physics working in digital alignment.</p>
+                        </div>
+                    </div>
+
+                    <div class="narrative-step" id="step-2" data-start="0.28" data-end="0.48">
+                        <div class="step-card">
+                            <span class="step-num">02</span>
+                            <h3>Kinetic Easing</h3>
+                            <p>Dynamic scrolling computes acceleration and deceleration, providing momentum that mimics organic physical behavior.</p>
+                        </div>
+                    </div>
+
+                    <div class="narrative-step" id="step-3" data-start="0.52" data-end="0.72">
+                        <div class="step-card">
+                            <span class="step-num">03</span>
+                            <h3>Pixel Perfect</h3>
+                            <p>Optimized buffers render with hardware acceleration on Canvas, rendering flawless image sequences under sub-millisecond response times.</p>
+                        </div>
+                    </div>
+
+                    <div class="narrative-step" id="step-4" data-start="0.76" data-end="0.95">
+                        <div class="step-card">
+                            <span class="step-num">04</span>
+                            <h3>Redefined Interaction</h3>
+                            <p>A new paradigm of storytelling. The screen is no longer static; it is responsive, tactile, and completely under your control.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frame HUD (Heads-Up Display) -->
+                <div class="hud-container">
+                    <div class="hud-item">
+                        <span class="hud-label">FRAME INDEX</span>
+                        <span class="hud-value" id="hud-frame">001</span>
+                    </div>
+                    <div class="hud-item">
+                        <span class="hud-label">INTERACTION MODE</span>
+                        <span class="hud-value hud-glow">ACTIVE SCROLL</span>
+                    </div>
+                    <div class="hud-progress-bar">
+                        <div class="hud-progress-fill" id="hud-progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================== X-PRO NEURAL SECTIONS ===================== -->
+
+    <!-- Section 1: AI-Enabled Feature Grid -->
+    <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-section-gap pt-24">
+        <div class="text-center mb-12">
+            <div class="scroll-prompt mx-auto mb-8">
+                <div class="prompt-mouse">
+                    <div class="mouse-wheel"></div>
+                </div>
+                <span class="prompt-text">Feature tour</span>
+            </div>
+            <span class="font-label-caps text-label-caps text-secondary tracking-[0.2em] uppercase mb-4 flex items-center justify-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-secondary animate-pulse shadow-[0_0_8px_rgba(173,198,255,0.8)]"></span>
+                AI-First Feature Set
+            </span>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface mt-4 tracking-tighter">
+                Everything you need for next-level productivity and immersive experience.
+            </h2>
+            <p class="font-body-base text-body-base text-on-surface-variant max-w-2xl mx-auto mt-4">
+                Explore the premium hardware, software, display, and connectivity features that define the X-PRO NEURAL platform.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+            <!-- Feature 1 -->
+            <div class="glass-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px] custom-cursor">
+                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
+                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">smart_toy</span>
+                </div>
+                <div>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">AI-Powered Copilot+</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Smart assistance, productivity, and on-device AI processing.</p>
+                </div>
+            </div>
+            <!-- Feature 2 -->
+            <div class="glass-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px] custom-cursor">
+                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
+                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">memory</span>
+                </div>
+                <div>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Intel Core Ultra / Ryzen AI</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Exceptional speed and multitasking performance.</p>
+                </div>
+            </div>
+            <!-- Feature 3 -->
+            <div class="glass-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px] custom-cursor">
+                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
+                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">tv</span>
+                </div>
+                <div>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">4K OLED Display</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Stunning colors, deep blacks, and ultra-sharp visuals.</p>
+                </div>
+            </div>
+            <!-- Feature 4 -->
+            <div class="glass-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px] custom-cursor">
+                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
+                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">speed</span>
+                </div>
+                <div>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">120Hz Refresh Rate</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Smooth scrolling, gaming, and content creation.</p>
+                </div>
+            </div>
+            <!-- Feature 5 -->
+            <div class="glass-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px] custom-cursor">
+                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
+                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">battery_charging_full</span>
+                </div>
+                <div>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">All-Day Battery Life</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Up to 24 hours of uninterrupted productivity.</p>
+                </div>
+            </div>
+            <!-- Feature 6 -->
+            <div class="glass-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px] custom-cursor">
+                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
+                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">design_services</span>
+                </div>
+                <div>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Premium Aluminum Design</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Ultra-thin, lightweight, durable, and elegant.</p>
+                </div>
+            </div>
+            <!-- Feature 7 -->
+            <div class="glass-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px] custom-cursor">
+                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
+                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">face</span>
+                </div>
+                <div>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Windows Hello</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Instant and secure facial recognition login.</p>
+                </div>
+            </div>
+            <!-- Feature 8 -->
+            <div class="glass-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px] custom-cursor">
+                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
+                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">surround_sound</span>
+                </div>
+                <div>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Dolby Atmos Audio</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Immersive cinematic quad-speaker sound.</p>
+                </div>
+            </div>
+            <!-- Feature 9 -->
+            <div class="glass-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px] custom-cursor">
+                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
+                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">wifi</span>
+                </div>
+                <div>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Wi-Fi 7 + Thunderbolt 5</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Lightning-fast wireless and wired performance.</p>
+                </div>
+            </div>
+            <!-- Feature 10 -->
+            <div class="glass-card rounded-xl p-8 flex flex-col justify-between group hover:border-secondary/50 transition-colors duration-500 min-h-[240px] custom-cursor">
+                <div class="text-secondary mb-4 drop-shadow-[0_0_12px_rgba(173,198,255,0.6)]">
+                    <span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">developer_board</span>
+                </div>
+                <div>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">NVIDIA RTX Graphics</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">AI acceleration, gaming, and professional creative workloads.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Performance Deep Dive -->
+    <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-section-gap relative">
+        <div class="absolute inset-0 bg-secondary-container/5 rounded-full blur-[120px] -z-10 w-[80%] mx-auto h-full"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <!-- Visualization Side -->
+            <div class="relative w-full aspect-square md:aspect-[4/3] rounded-2xl overflow-hidden glass-card flex items-center justify-center group">
+                <img alt="Neural Core Chip"
+                    class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-screen group-hover:scale-105 transition-transform duration-1000 ease-out"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFHGHmJ0mnrThb4BCNE1ghLStX2rHrh5xVMaT6x4W2653Z-YfoqV1Q57vyQ0z954uprKug61HhQ3oOvmVkIDE5Hqj5ESt3ykm4DzcKRErKSWinWhqWovF2R8mLm_AvL2xLqSUk-ZgjOSwVBWvPxWBU6_ZV1GBZoSdDXeENmTFw2EEc3Gbd7yQt3U6cz5M7RYdqJwjHKH-413yIROQFJiCyTbe7Io2ml-mXIudLS20trwlOAyZyQhv4RBeo8sndy7DMW-tQ7KZy904"/>
+                <div class="relative z-10 text-center">
+                    <div class="w-32 h-32 mx-auto rounded-full border border-secondary/30 flex items-center justify-center mb-6 shadow-[0_0_40px_rgba(173,198,255,0.2)]">
+                        <span class="font-headline-lg-mobile text-headline-lg-mobile text-secondary font-bold">X1</span>
+                    </div>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-wide">NEURAL CORE</h3>
+                    <p class="font-label-caps text-label-caps text-secondary tracking-[0.2em] mt-2">128-CORE ARCHITECTURE</p>
+                </div>
+            </div>
+            <!-- Data Side -->
+            <div class="flex flex-col gap-10">
+                <div>
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Redefining the Benchmark.</h2>
+                    <p class="font-body-base text-body-base text-on-surface-variant">The X1 chip doesn't just process data; it anticipates it. By integrating a dedicated neural mesh, it achieves up to 4x faster rendering in complex 3D environments.</p>
+                </div>
+                <div class="flex flex-col gap-6">
+                    <!-- Benchmark 1 -->
+                    <div>
+                        <div class="flex justify-between font-label-caps text-label-caps mb-2">
+                            <span class="text-on-surface">Neural Core X1</span>
+                            <span class="text-secondary font-bold">4.2x Faster</span>
+                        </div>
+                        <div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden relative">
+                            <div class="absolute left-0 top-0 h-full w-[95%] bg-secondary progress-shimmer"></div>
+                        </div>
+                    </div>
+                    <!-- Benchmark 2 -->
+                    <div>
+                        <div class="flex justify-between font-label-caps text-label-caps mb-2">
+                            <span class="text-on-surface-variant">Leading Competitor</span>
+                            <span class="text-on-surface-variant">Baseline</span>
+                        </div>
+                        <div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+                            <div class="h-full w-[45%] bg-surface-variant"></div>
+                        </div>
+                    </div>
+                    <!-- Benchmark 3 -->
+                    <div>
+                        <div class="flex justify-between font-label-caps text-label-caps mb-2">
+                            <span class="text-on-surface-variant">Previous Gen</span>
+                            <span class="text-on-surface-variant">0.8x</span>
+                        </div>
+                        <div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+                            <div class="h-full w-[25%] bg-surface-variant"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Display Experience (Immersive Full Width) -->
+    <section class="w-full relative h-[819px] min-h-[600px] flex items-center justify-center overflow-hidden mb-section-gap">
+        <!-- Background Image -->
+        <img alt="8K Display Canvas"
+            class="absolute inset-0 w-full h-full object-cover"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNFq-Xf-g0448WjlYRQqtWYiQhslHFPjMXPjE684WSYKuz4yhgUkVBtuPrieDJHd5_Go1fGJmv4eUpAzqmN0jJ3vevZ3Th9mycIDvna5sWSIsPHSSatrlpnMNLlieHvjbmHFYwIq2CFfHf0H2bvpF0vJ_cRxB484wEtP3NTVWxKZfoac0jKH9PwbufjSUeLg60n7rG8cgWoUpHgmeW5Z9PNJYb876gXwMoS7mE9LfXLGaSWqWTex0cwOZxiwy8yBTcHDW05TwyJ-8"/>
+        <!-- Dark Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+        <!-- Content -->
+        <div class="relative z-10 text-center px-margin-mobile flex flex-col items-center">
+            <span class="material-symbols-outlined text-secondary mb-6 drop-shadow-[0_0_12px_rgba(173,198,255,0.8)]" style="font-size: 48px;">visibility</span>
+            <h2 class="font-display-xl text-display-xl text-on-surface mb-6 drop-shadow-2xl">
+                A Canvas for <br/>Reality.
+            </h2>
+            <p class="font-headline-lg-mobile text-headline-lg-mobile text-secondary font-light tracking-wide text-glow">
+                8K NEURAL HDR DISPLAY
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest w-full py-20 border-t border-outline-variant/10">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <!-- Brand & Copyright -->
+            <div class="md:col-span-1 flex flex-col justify-between">
+                <div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface-variant mb-6">
+                    NEURAL SYSTEMS
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant max-w-[200px]">
+                    © 2024 NEURAL SYSTEMS. PRECISION ENGINEERED FOR THE FUTURE.
+                </p>
+            </div>
+            <!-- Links Cluster -->
+            <div class="md:col-span-3 grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="flex flex-col gap-4">
+                    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-200 inline-block w-fit" href="#">Systems</a>
+                    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-200 inline-block w-fit" href="#">Creators</a>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-200 inline-block w-fit" href="#">Enterprise</a>
+                    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-200 inline-block w-fit" href="#">Support</a>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-200 inline-block w-fit" href="#">Privacy</a>
+                    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-200 inline-block w-fit" href="#">Terms</a>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-200 inline-block w-fit" href="#">Global Status</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
